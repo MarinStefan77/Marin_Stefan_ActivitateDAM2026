@@ -25,4 +25,11 @@
         android:layout_height="wrap_content"
         android:text="@string/vezi_lista" />
 
+    <Button
+        android:id="@+id/btnDeschidereImagini"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/vezi_galerie"
+        />
+
 </LinearLayout>

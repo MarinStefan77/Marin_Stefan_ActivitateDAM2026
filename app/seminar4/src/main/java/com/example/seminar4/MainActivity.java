@@ -22,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int COD_LISTA = 3;
 
     private ArrayList<Masina> listaMasini = new ArrayList<>();
+    private Button btnDeschidereImagini;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,8 +37,15 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnAdauga = findViewById(R.id.btnAdauga);
         Button btnLista = findViewById(R.id.btnLista);
+
         btnAdauga.setOnClickListener(v -> deschideAdaugare(v));
         btnLista.setOnClickListener(v -> deschideLista(v));
+
+        btnDeschidereImagini=findViewById(R.id.btnDeschidereImagini);
+        btnDeschidereImagini.setOnClickListener(v -> {
+            Intent it=new Intent(this, ActivitateImagini.class);
+            startActivity(it);
+        });
     }
 
     public void deschideAdaugare(View view) {

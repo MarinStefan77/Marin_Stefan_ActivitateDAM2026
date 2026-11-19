@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
@@ -14,28 +15,25 @@ import java.util.List;
 
 public class MasinaAdapter extends BaseAdapter {
 
-    private final List<Masina> masini;
-    private final Context context;
+    private List<ImagineMasina> listaImagini;
+    private final Context ctx;
     private final int layout;
-    private final LayoutInflater inflater;
 
-    public MasinaAdapter(@NonNull List<Masina> masini,
-                         @NonNull Context context,
-                         int layout) {
-        this.masini = masini;
-        this.context = context;
+
+    public MasinaAdapter(List<ImagineMasina> listaImagini, Context ctx, int layout) {
+        this.listaImagini = listaImagini;
+        this.ctx = ctx;
         this.layout = layout;
-        inflater = LayoutInflater.from(context);
     }
 
     @Override
     public int getCount() {
-        return masini.size();
+        return listaImagini.size();
     }
 
     @Override
-    public Masina getItem(int position) {
-        return masini.get(position);
+    public ImagineMasina getItem(int position) {
+        return listaImagini.get(position);
     }
 
     @Override
@@ -43,34 +41,21 @@ public class MasinaAdapter extends BaseAdapter {
         return position;
     }
 
-    @NonNull
     @Override
-    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-        View view = inflater.inflate(layout, parent, false);
+    public View getView(int position, View convertView, ViewGroup parent) {
+        LayoutInflater inflater=LayoutInflater.from(ctx);
+        View v=inflater.inflate(layout,parent,false);
+        ImageView ivImagine=v.findViewById(R.id.ivImagineRand);
+        TextView tvDescriere=v.findViewById(R.id.tvDescriereRand);
 
+        ImagineMasina item=  getItem(position);
 
-        Masina masina = getItem(position);
+        tvDescriere.setText(item.getDescriereImagine());
+        if(item.getImagine()!=null)
+        {
+            ivImagine.setImageBitmap(item.getImagine());
+        }
 
-        TextView tvMarca = view.findViewById(R.id.tvItemMarca);
-        TextView tvPret = view.findViewById(R.id.tvItemPret);
-        TextView tvTip = view.findViewById(R.id.tvItemTip);
-        TextView tvElectrica = view.findViewById(R.id.tvItemElectrica);
-        RatingBar rbRating = view.findViewById(R.id.rbItemRating);
-
-        tvMarca.setText(context.getString(
-                R.string.item_marca_an,
-                masina.getMarca(),
-                masina.getAnFabricatie()));
-        tvPret.setText(context.getString(R.string.item_pret, masina.getPret()));
-        tvTip.setText(context.getString(
-                R.string.item_tip,
-                masina.getTipCaroserie(),
-                masina.getTractiune()));
-        tvElectrica.setText(
-                masina.isEsteElectrica()
-                        ? R.string.item_electrica
-                        : R.string.item_nu_electrica);
-        rbRating.setRating(masina.getRating());
-        return view;
+        return v;
     }
 }

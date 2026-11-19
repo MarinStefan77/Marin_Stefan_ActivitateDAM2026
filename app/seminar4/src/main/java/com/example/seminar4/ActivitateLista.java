@@ -18,7 +18,7 @@ public class ActivitateLista extends AppCompatActivity {
     private static final int COD_MODIFICARE = 4;
 
     private ArrayList<Masina> listaMasini = new ArrayList<>();
-    private MasinaAdapter adapter;
+    private ListaMasiniAdapter adapter;
     private int idModificat = 0;
 
     @Override
@@ -41,7 +41,7 @@ public class ActivitateLista extends AppCompatActivity {
         }
 
         ListView lvMasini = findViewById(R.id.lvMasini);
-        adapter = new MasinaAdapter(listaMasini, this, R.layout.item_masina);
+        adapter = new ListaMasiniAdapter(listaMasini, this, R.layout.item_lista_masina);
         lvMasini.setAdapter(adapter);
 
 

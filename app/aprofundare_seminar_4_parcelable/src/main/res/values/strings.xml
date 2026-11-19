@@ -16,6 +16,7 @@
     <string name="memorie">Memorie</string>
     <string name="vezi_lista">Vezi lista</string>
     <string name="ultimul_telefon_adaugat">Ultimul telefon adaugat:</string>
+    <string name="galerie_imagini">Galerie imagini</string>
 
     <string-array name="memorii">
         <item>128 GB</item>

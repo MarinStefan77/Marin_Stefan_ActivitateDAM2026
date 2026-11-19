@@ -20,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
     private ArrayList<Smartphone> telefoane=new ArrayList<>();
     private Button btnDeschidereAdaugare;
     private Button btnDeschidereLista;
+    private Button btnDeschidereImagini;
     private TextView tvRezultat;
 
     @Override
@@ -35,6 +36,8 @@ public class MainActivity extends AppCompatActivity {
 
         btnDeschidereAdaugare=findViewById(R.id.btnDeschidereAdaugare);
         btnDeschidereLista=findViewById(R.id.btnDeschidereLista);
+        btnDeschidereImagini=findViewById(R.id.btnDeschidereImagini);
+
         tvRezultat=findViewById(R.id.tvRezultat);
         btnDeschidereAdaugare.setOnClickListener(v -> {
             Intent it=new Intent(this,ActivitateSmartphone.class);
@@ -46,6 +49,11 @@ public class MainActivity extends AppCompatActivity {
             Bundle bundleLista=new Bundle();
             bundleLista.putParcelableArrayList("lista_telefoane",telefoane);
             it.putExtras(bundleLista);
+            startActivity(it);
+        });
+
+        btnDeschidereImagini.setOnClickListener(v -> {
+            Intent it=new Intent(this, ActivitateImagini.class);
             startActivity(it);
         });
 

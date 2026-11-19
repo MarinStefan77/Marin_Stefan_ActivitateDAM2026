@@ -29,6 +29,7 @@
     <string name="item_tip">%1$s, tractiune %2$s</string>
     <string name="item_electrica">Electrica</string>
     <string name="item_nu_electrica">Nu este electrica</string>
+    <string name="vezi_galerie">Vezi galerie:</string>
 
     <string-array name="tipuri_caroserie">
         <item>Sedan</item>
