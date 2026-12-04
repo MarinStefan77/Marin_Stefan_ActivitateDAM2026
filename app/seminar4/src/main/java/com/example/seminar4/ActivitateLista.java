@@ -2,6 +2,7 @@ package com.example.seminar4;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
@@ -12,6 +13,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ActivitateLista extends AppCompatActivity {
 
@@ -20,6 +22,7 @@ public class ActivitateLista extends AppCompatActivity {
     private ArrayList<Masina> listaMasini = new ArrayList<>();
     private ListaMasiniAdapter adapter;
     private int idModificat = 0;
+    private MasinaDao dao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,18 +35,18 @@ public class ActivitateLista extends AppCompatActivity {
             return insets;
         });
 
-        Bundle bundle = getIntent().getExtras();
-        if (bundle != null) {
-            ArrayList<Masina> primita = BundleCompat.getParcelableArrayList(bundle, "lista_masini", Masina.class);
-            if (primita != null) {
-                listaMasini = primita;
-            }
-        }
+        dao = MasiniDatabase.getInstance(this).masinaDao();
+
+
+        listaMasini = new ArrayList<>(dao.getAll());
+
+
+        List<Masina> gasite = dao.getByMarca("BMW");
+        Log.d("ROOM", "Masini BMW: " + gasite.size());
 
         ListView lvMasini = findViewById(R.id.lvMasini);
         adapter = new ListaMasiniAdapter(listaMasini, this, R.layout.item_lista_masina);
         lvMasini.setAdapter(adapter);
-
 
         lvMasini.setOnItemClickListener((parent, view, position, id) -> {
             Intent intentModifica = new Intent(this, ActivitateMasina.class);
@@ -53,6 +56,7 @@ public class ActivitateLista extends AppCompatActivity {
         });
 
         lvMasini.setOnItemLongClickListener((parent, view, position, id) -> {
+            dao.delete(listaMasini.get(position));
             listaMasini.remove(position);
             adapter.notifyDataSetChanged();
             trimiteListaInapoi();
@@ -68,6 +72,7 @@ public class ActivitateLista extends AppCompatActivity {
                 && data != null && data.getExtras() != null) {
             Masina modificata = BundleCompat.getParcelable(data.getExtras(), "cheie_masina", Masina.class);
             if (modificata != null) {
+                dao.update(modificata);
                 listaMasini.set(idModificat, modificata);
                 adapter.notifyDataSetChanged();
                 trimiteListaInapoi();

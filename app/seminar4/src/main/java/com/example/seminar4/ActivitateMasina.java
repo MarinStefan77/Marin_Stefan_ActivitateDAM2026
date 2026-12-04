@@ -29,6 +29,7 @@ public class ActivitateMasina extends AppCompatActivity {
     private CheckBox cbConfirm;
     private Button btnSalveaza;
     private int pozitie = -1;
+    private int idMasina = 0;
 
 
     @Override
@@ -60,6 +61,7 @@ public class ActivitateMasina extends AppCompatActivity {
             Masina selectata = BundleCompat.getParcelable(primit, "masina_selectata", Masina.class);
             if (selectata != null) {
                 pozitie = primit.getInt("pozitie", -1);
+                idMasina = selectata.getId();
                 completeazaCampurile(selectata);
             }
         }
@@ -122,6 +124,12 @@ public class ActivitateMasina extends AppCompatActivity {
         float rating = rbRating.getRating();
 
         Masina masinaCreata = new Masina(marca, an, pret, electrica, caroserie, tractiune, rating);
+
+        if (idMasina == 0) {
+            MasiniDatabase.getInstance(this).masinaDao().insert(masinaCreata);
+        } else {
+            masinaCreata.setId(idMasina);
+        }
 
         Bundle bundle = new Bundle();
         bundle.putParcelable("cheie_masina", masinaCreata);

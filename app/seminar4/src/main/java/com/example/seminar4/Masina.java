@@ -3,7 +3,14 @@ package com.example.seminar4;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "masini")
 public class Masina implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String marca;
     private int anFabricatie;
     private float pret;
@@ -15,6 +22,7 @@ public class Masina implements Parcelable {
     public Masina() {
     }
 
+    @Ignore
     public Masina(String marca, int anFabricatie, float pret, boolean esteElectrica, String tipCaroserie, String tractiune, float rating) {
         this.marca = marca;
         this.anFabricatie = anFabricatie;
@@ -25,7 +33,9 @@ public class Masina implements Parcelable {
         this.rating = rating;
     }
 
+    @Ignore
     protected Masina(Parcel in) {
+        id = in.readInt();
         marca = in.readString();
         anFabricatie = in.readInt();
         pret = in.readFloat();
@@ -35,8 +45,6 @@ public class Masina implements Parcelable {
         rating = in.readFloat();
     }
 
-
-
     @Override
     public int describeContents() {
         return 0;
@@ -44,6 +52,7 @@ public class Masina implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(marca);
         dest.writeInt(anFabricatie);
         dest.writeFloat(pret);
@@ -64,6 +73,14 @@ public class Masina implements Parcelable {
             return new Masina[size];
         }
     };
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getMarca() {
         return marca;
